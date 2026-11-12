@@ -13,9 +13,10 @@ public sealed class AppRoleConnectionFactory : ISqlConnectionFactory
 {
     private readonly AppSettings _settings;
 
+	// Microsoft’s documented guidance is that app roles and connection pooling don’t mix.
     private string GetConnectionString() => Smart.Format(
         "Server={SQLServerName};Database={SQLDatabaseName};"
-        + "Integrated Security=True;TrustServerCertificate=True;",
+        + "Integrated Security=True;TrustServerCertificate=True; Pooling=False;",
         _settings);
 
     public AppRoleConnectionFactory(IOptions<AppSettings> _options)
