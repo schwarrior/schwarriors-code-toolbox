@@ -57,11 +57,6 @@ public sealed class AppRoleConnectionFactory : ISqlConnectionFactory
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue("@rolename", _settings.SQLAppRoleName);
         command.Parameters.AddWithValue("@password", _settings.SQLAppRolePassword);
-
-        // Exception occurs the second time this runs
-        // Microsoft.Data.SqlClient.SqlException
-        // HResult = 0x80131904
-        // Message = A severe error occurred on the current command.
         await command.ExecuteNonQueryAsync();
     }
 }
